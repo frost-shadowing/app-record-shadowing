@@ -1,76 +1,76 @@
-# Shadowing Practice – シャドーイング練習アプリ
+]# Shadowing Practice
 
-MP4 のお手本音声を聞き、自分の声を録音してすぐ聞き直せるローカル練習アプリです。ファイルと録音データは端末内でのみ扱います。
+A local practice app where you can listen to MP4 model audio, record your own voice, and immediately play it back. Files and recording data are handled only on your device.
 
-## 主な機能
+## Key Features
 
-- **お手本の再生** — MP4 ビデオを選択して再生
-- **マイク選択** — 複数のマイクデバイスから選択可能
-- **録音** — 選択したマイクで自分の声を WAV/WebM 形式で録音
-- **聞き直し** — 最新の自分の録音をすぐに再生
-- **撮り直し** — もう一度録音すると、前回のテイクを新しい録音へ置き換え
-- **字幕 / テキスト表示** — SRT / VTT ファイルの時刻同期字幕、または TXT ファイルのテキスト表示に対応
-- **保存済み URL** — よく使うお手本音声サイトを登録・一覧表示
+- **Model Playback** — Select and play MP4 video
+- **Microphone Selection** — Choose from multiple microphone devices
+- **Recording** — Record your voice in WAV/WebM format using the selected microphone
+- **Playback** — Immediately play back your latest recording
+- **Re-recording** — Recording again replaces the previous take with the new one
+- **Subtitles / Text Display** — Support for SRT / VTT time-synced subtitles or TXT plain text display
+- **Saved URLs** — Save and quickly access frequently-used model audio websites
 
-## 対応字幕形式
+## Supported Subtitle Formats
 
-| 形式 | 説明 | 表示方法 |
-|------|------|---------|
-| SRT  | SubRip 形式 | 動画再生位置に同期して時刻ごとに字幕が切り替わる |
-| VTT  | WebVTT 形式 | SRT 同様、時刻同期で表示される |
-| TXT  | プレーンテキスト | ファイル内容全体を表示領域に表示。スクロール可能 |
+| Format | Description | Display Method |
+|--------|-------------|-----------------|
+| SRT    | SubRip format | Subtitles change at each timestamp, synchronized with video playback |
+| VTT    | WebVTT format | Like SRT, subtitles are time-synced |
+| TXT    | Plain text file | Display entire file content in a scrollable text area |
 
-## 開発環境のセットアップ
+## Development Setup
 
 ```bash
 npm install
 npm run dev
 ```
 
-## 使い方
+## Workflow
 
-### 基本的な流れ
+### Basic Steps
 
-1. **お手本を読み込む**
-   - 右側の `ファイルを選ぶ` でお手本 MP4 を選択、または
-   - 保存済み URL から選択して開く
+1. **Load Model Audio**
+   - Click `Select File` on the right side to choose an MP4, or
+   - Open a saved URL from the dropdown
 
-2. **マイクを選択**
-   - 左側の「入力デバイス」ドロップダウンから使用するマイクを選択
-   - `再読込` ボタンでデバイス一覧を更新（新しいマイクを接続した場合など）
+2. **Select Microphone**
+   - Choose your microphone from the "Input Device" dropdown on the left
+   - Click `Refresh` to update the device list (e.g., after plugging in a new microphone)
 
-3. **字幕 / テキストを読み込む（オプション）
-   - SRT / VTT / TXT ファイルを「字幕 / テキスト」セクションにドラッグ & ドロップ、または クリックして選択
-   - SRT/VTT は時刻同期で表示、TXT はスクロール可能な領域に表示
+3. **Load Subtitles / Text (Optional)**
+   - Drag & drop or click to load an SRT / VTT / TXT file in the "Subtitles / Text" section
+   - SRT/VTT displays time-synced subtitles, TXT shows scrollable text
 
-4. **お手本を再生しながら録音**
-   - お手本をプレイヤーで再生
-   - `録音を始める` ボタンをクリックして録音開始
-   - 話し終えたら同じボタンで停止
+4. **Play Model and Record**
+   - Play the model audio in the player
+   - Click `Start Recording` to begin recording
+   - Click the same button to stop when finished
 
-5. **聞き直し**
-   - 左側のプレイヤーで自分の録音を再生
+5. **Listen Back**
+   - Play your recording in the left-side player
 
-6. **撮り直し**
-   - もう一度 `録音を始める` で新規に録音するか、新しく録音すると前回のテイクが置き換わる
+6. **Re-record**
+   - Click `Start Recording` again to record a new take (replaces the previous one)
 
-## トラブルシューティング
+## Troubleshooting
 
-### マイクが見つからない
-- Windows のサウンド設定で入力デバイスが有効になっているか確認
-- 別のアプリ（Teams、Zoom 等）がマイクを排他的に使用していないか確認
-- 別のマイクに切り替えを試す
+### Microphone Not Found
+- Check if your input device is enabled in Windows Sound settings
+- Ensure no other app (Teams, Zoom, etc.) is using the microphone exclusively
+- Try switching to a different microphone
 
-### 字幕が表示されない
-- SRT/VTT ファイルは時刻形式が正しいか確認（HH:MM:SS,MS または HH:MM:SS.MS）
-- TXT ファイルの場合は画面下部のテキスト表示領域を確認
+### Subtitles Not Displaying
+- For SRT/VTT files, verify the timestamp format is correct (HH:MM:SS,MS or HH:MM:SS.MS)
+- For TXT files, check the text display area at the bottom of the screen
 
-## アーキテクチャ
+## Architecture
 
 - **Frontend**: React 18 + Vite 6
 - **Desktop**: Electron 39
-- **Audio Recording**: MediaRecorder API（WebM/WAV）
-- **File Storage**: Electron userData ディレクトリ
-- **Subtitle Parsing**: カスタム TypeScript パーサー（SRT/VTT/TXT 対応）
+- **Audio Recording**: MediaRecorder API (WebM/WAV)
+- **File Storage**: Electron userData directory
+- **Subtitle Parsing**: Custom TypeScript parser (SRT/VTT/TXT support)
 
-詳細は [ARCHITECTURE.md](doc/ARCHITECTURE.md) を参照。
+See [ARCHITECTURE.md](doc/ARCHITECTURE.md) for details.
